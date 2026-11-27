@@ -1,0 +1,23 @@
+{
+  "dataset": "synthetic_demo",
+  "random_seed": 2026,
+  "training_trips": 384,
+  "test_trips": 96,
+  "held_out_items_per_test_trip": 1,
+  "k": 5,
+  "results": {
+    "item_based_cosine": {
+      "hit_rate@5": 0.9896,
+      "precision@5": 0.1979
+    },
+    "popular": {
+      "hit_rate@5": 0.3854,
+      "precision@5": 0.0771
+    },
+    "random": {
+      "hit_rate@5": 0.1875,
+      "precision@5": 0.0375
+    }
+  },
+  "note": "Một điểm bị giấu/chuyến: Recall@K bằng Hit Rate@K. Không dùng chuyến test để tính Cosine."
+}

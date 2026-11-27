@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{# Trang báo lỗi. Các hàm xử lý lỗi trong app.py truyền mã HTTP qua code và lời giải thích qua message. #}
+{% from '_macros.html' import icon with context %}
+{% block title %}{{ code }} — Vi Vu{% endblock %}
+{% block content %}<div class="container error-page"><span class="error-code">{{ code }}</span><h1>{{ message }}</h1><p>Quay lại một nơi quen thuộc để bắt đầu hành trình khác nhé.</p><a class="button button-primary" href="{{ url_for('home') }}">Về trang khám phá {{ icon('arrow-right') }}</a></div>{% endblock %}

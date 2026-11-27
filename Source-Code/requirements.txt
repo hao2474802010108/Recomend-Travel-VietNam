@@ -1,0 +1,3 @@
+# -*- coding: utf-8 -*-
+# pip đọc file này để cài Flask phiên bản từ 3.1 đến trước 4.0 cho ứng dụng web.
+Flask>=3.1,<4.0

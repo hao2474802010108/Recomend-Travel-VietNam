@@ -1,0 +1,9 @@
+# Git dùng danh sách này để bỏ qua môi trường Python và các file sinh ra khi chạy trên từng máy.
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+# Thư mục instance chứa cơ sở dữ liệu người dùng và khóa ký phiên Flask.
+instance/
+.env
+*.pyc

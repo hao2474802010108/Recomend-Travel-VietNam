@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{# Trang yêu thích. Flask truyền các điểm đến mà tài khoản đang đăng nhập đã lưu vào danh sách destinations. #}
+{% from '_macros.html' import icon, card, empty with context %}
+{% block title %}Điểm đến đã lưu — Vi Vu{% endblock %}
+{# Vòng lặp gọi card(d) cho từng điểm. Nếu danh sách rỗng, macro empty tạo nút dẫn về trang khám phá. #}
+{% block content %}<section class="container page-section"><div class="section-heading"><div><span class="eyebrow">GIỮ LẠI NHỮNG ĐIỀU BẠN THÍCH</span><h1>Hẹn một ngày,<br><em>mình sẽ đến.</em></h1><p>{{ destinations|length }} điểm đến đã lưu trong tài khoản của bạn.</p></div>{% if destinations %}<a class="button button-dark" href="{{ url_for('recommendations') }}">Gợi ý từ điểm đã lưu {{ icon('sparkle') }}</a>{% endif %}</div>{% if destinations %}<div class="card-grid">{% for d in destinations %}{{ card(d) }}{% endfor %}</div>{% else %}{{ empty('Danh sách đang chờ cảm hứng mới','Bấm trái tim ở điểm bạn thích. Vi Vu sẽ giữ chúng lại cho lần đi tới.',url_for('home')) }}{% endif %}</section>{% endblock %}

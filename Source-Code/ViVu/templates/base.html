@@ -1,0 +1,55 @@
+{# Khung dùng chung cho các trang. Mỗi trang con điền tiêu đề và nội dung vào hai khối title và content. #}
+{% from '_macros.html' import icon, csrf with context %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Khám phá điểm đến Việt Nam và tìm cảm hứng cho chuyến đi tiếp theo cùng Vi Vu.">
+  <meta name="theme-color" content="#173f39">
+  <title>{% block title %}Vi Vu — Một Việt Nam, muôn hành trình{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('home') }}" aria-label="Vi Vu — Trang chủ">{{ icon('compass', 'brand-mark') }}<span>vi vu<span class="brand-dot">.</span></span></a>
+      <button class="menu-toggle icon-button" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="main-navigation">{{ icon('menu') }}</button>
+      {# Flask truyền active để đánh dấu mục đang xem và planner_count để hiện số điểm trong bản nháp trên thanh điều hướng. #}
+      <nav class="main-nav" id="main-navigation" aria-label="Điều hướng chính">
+        <a href="{{ url_for('home') }}" class="{{ 'active' if active=='home' else '' }}">Khám phá</a>
+        <a href="{{ url_for('recommendations') }}" class="{{ 'active' if active=='recommendations' else '' }}">Gợi ý cho bạn <span class="tiny-star">✦</span></a>
+        <a href="{{ url_for('trips') }}" class="{{ 'active' if active=='trips' else '' }}">Chuyến đi{% if planner_count %}<span class="nav-count">{{ planner_count }}</span>{% endif %}</a>
+        <a href="{{ url_for('how_it_works') }}" class="{{ 'active' if active=='how' else '' }}">Cách gợi ý</a>
+      </nav>
+      <div class="header-actions">
+        {# Flask gắn tài khoản hiện tại vào g.user đầu mỗi lượt truy cập. Điều kiện này chọn nhóm nút tương ứng cho khách hoặc người đã đăng nhập. #}
+        {% if g.user %}
+          <a href="{{ url_for('favorites') }}" class="saved-link {{ 'active' if active=='favorites' else '' }}" aria-label="Điểm đến yêu thích">{{ icon('heart') }}<span>Đã lưu</span></a>
+          <span class="user-name" title="{{ g.user.name }}">{{ g.user.name }}</span>
+          <form method="post" action="{{ url_for('logout') }}">{{ csrf() }}<button class="icon-button" type="submit" title="Đăng xuất" aria-label="Đăng xuất">{{ icon('logout') }}</button></form>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="login-link">Đăng nhập</a>
+          <a href="{{ url_for('register') }}" class="button button-dark button-small">Bắt đầu khám phá {{ icon('arrow-up-right') }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  {# Lấy các thông báo đã tạo bằng flash() ở phía Flask. category quyết định kiểu hiển thị của từng thông báo. #}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="flash-stack container" aria-live="polite">{% for category, message in messages %}<div class="flash flash-{{ category }}" role="status">{{ icon('check' if category=='success' else 'info') }}<span>{{ message }}</span><button class="dismiss-flash icon-button" type="button" aria-label="Đóng thông báo">{{ icon('close') }}</button></div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div><a class="brand" href="{{ url_for('home') }}">{{ icon('compass','brand-mark') }}<span>vi vu<span class="brand-dot">.</span></span></a><p>Một Việt Nam. Muôn hành trình.</p></div>
+      <div class="footer-links"><a href="{{ url_for('home') }}">Khám phá</a><a href="{{ url_for('recommendations') }}">Tìm cảm hứng</a><a href="{{ url_for('how_it_works') }}">Dữ liệu & phương pháp</a></div>
+      <div class="footer-message">Đi gần hay đi xa,<br><strong>cứ đi với một tâm hồn rộng mở.</strong></div>
+    </div>
+    <div class="container footer-bottom"><span>© {{ current_year }} Vi Vu · Đồ án hệ gợi ý du lịch</span><span>Dữ liệu & chi phí minh họa · <a href="{{ url_for('credits') }}">Nguồn ảnh & giấy phép</a></span></div>
+  </footer>
+</body>
+</html>

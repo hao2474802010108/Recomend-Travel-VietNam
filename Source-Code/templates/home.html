@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{# Trang khám phá. Hàm home trong app.py truyền kết quả tìm kiếm, các lựa chọn lọc và gợi ý từ Hội An. #}
+{% from '_macros.html' import icon, card, empty with context %}
+{% block content %}
+<div class="container hero-wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-image" src="{{ url_for('static', filename='images/hero.jpg') }}" alt="Vịnh Hạ Long với núi đá vôi và những con thuyền trên mặt nước" width="1600" height="1067" fetchpriority="high">
+    <div class="hero-shade"></div>
+    <div class="hero-content"><span class="eyebrow light">ĐI ĐỂ THẤY. ĐI ĐỂ THƯƠNG.</span><h1 id="hero-title">Một Việt Nam.<br><em>Muôn hành trình.</em></h1><p>Từ điều bạn thích, đến nơi bạn sẽ yêu.<br>Tìm cảm hứng cho chuyến đi tiếp theo.</p><div class="hero-stat"><span class="stat-dots"><i></i><i></i><i></i></span><span>{{ catalog_count }} điểm đến · 3 miền · Vô vàn trải nghiệm</span></div></div>
+    <a class="hero-location" href="{{ url_for('detail',slug='ha-long') }}">{{ icon('pin') }}<span>Một góc Hạ Long<small>Miền Bắc, Việt Nam</small></span>{{ icon('arrow-up-right') }}</a>
+  </section>
+  {# GET đưa từ khóa, vùng và ngân sách vào URL. Hàm home đọc các giá trị này để lọc danh sách điểm đến. #}
+  <form class="search-panel" method="get" action="{{ url_for('home') }}#destinations" role="search">
+    <label class="search-field search-keyword"><span>{{ icon('search') }} Bạn muốn đi đâu?</span><input type="search" name="q" value="{{ filters.q }}" placeholder="Hội An, Đà Lạt, biển..." maxlength="100"></label>
+    <label class="search-field"><span>{{ icon('pin') }} Vùng miền</span><select name="region"><option value="">Khắp Việt Nam</option>{% for key,label in regions.items() %}<option value="{{ key }}" {{ 'selected' if filters.region==key else '' }}>{{ label }}</option>{% endfor %}</select></label>
+    <label class="search-field"><span>{{ icon('wallet') }} Ngân sách / ngày</span><select name="budget"><option value="">Thoải mái lựa chọn</option>{% for value,label in [('500000','Từ 500k trở xuống'),('1000000','Từ 1 triệu trở xuống'),('1500000','Từ 1,5 triệu trở xuống')] %}<option value="{{ value }}" {{ 'selected' if filters.budget==value else '' }}>{{ label }}</option>{% endfor %}</select></label>
+    {% if filters.category %}<input type="hidden" name="category" value="{{ filters.category }}">{% endif %}
+    <button class="button button-primary search-submit" type="submit">{{ icon('search') }} Tìm điểm đến</button>
+  </form>
+</div>
+
+<section class="container discovery-section" id="destinations" aria-labelledby="discovery-title">
+  <div class="section-heading"><div><span class="eyebrow">ĐIỀU GÌ ĐANG GỌI BẠN?</span><h2 id="discovery-title">Một nơi dành cho <em>bạn.</em></h2></div><p>Chọn một cảm hứng.<br>Để hành trình tự mở ra.</p></div>
+  <div class="discovery-toolbar"><nav class="category-tabs" aria-label="Loại trải nghiệm">{% for key,label,link in category_links %}<a class="category-tab {{ 'selected' if filters.category==key else '' }}" href="{{ link }}">{{ icon({'':'compass','bien':'waves','nui':'mountain','di-san':'landmark','do-thi':'city','sinh-thai':'leaf'}[key]) }}{{ label }}</a>{% endfor %}</nav></div>
+  {# Các trường ẩn giữ những điều kiện lọc đã chọn khi người xem thay đổi cách sắp xếp. #}
+  <div class="results-toolbar"><p><strong>{{ total }}</strong> điểm đến{% if filters.q %} cho “{{ filters.q }}”{% endif %}{% if filters.region in regions %} · {{ regions[filters.region] }}{% endif %}</p><form class="sort-form" method="get" action="{{ url_for('home') }}#destinations">{% for key in ['q','region','category','budget'] %}{% if filters[key] %}<input type="hidden" name="{{ key }}" value="{{ filters[key] }}">{% endif %}{% endfor %}<label for="sort">Sắp xếp:</label><select id="sort" name="sort" data-auto-submit><option value="popular" {{ 'selected' if filters.sort=='popular' else '' }}>Được chọn nhiều</option><option value="cost" {{ 'selected' if filters.sort=='cost' else '' }}>Chi phí tăng dần</option><option value="name" {{ 'selected' if filters.sort=='name' else '' }}>Tên A–Z</option></select><button class="button button-small button-outline sort-submit" type="submit">Áp dụng</button></form></div>
+  {% if filters.q or filters.region or filters.budget %}<div class="filter-summary"><span>{{ icon('filter') }} Đang áp dụng bộ lọc{% if filters.budget in ['500000','1000000','1500000'] %} · Chi phí từ {{ filters.budget|int|money }} trở xuống/ngày{% endif %}</span><a href="{{ url_for('home') }}#destinations">Xóa bộ lọc {{ icon('close') }}</a></div>{% endif %}
+  {# destinations chỉ chứa kết quả của trang hiện tại. Mỗi bản ghi tạo một thẻ, còn page_links dẫn tới các trang kết quả khác. #}
+  {% if destinations %}<div class="card-grid">{% for d in destinations %}{{ card(d) }}{% endfor %}</div>{% else %}{{ empty('Chưa tìm thấy điểm đến phù hợp','Thử một tên khác hoặc nới rộng ngân sách để khám phá thêm.',url_for('home')+'#destinations','Xem tất cả điểm đến') }}{% endif %}
+  {% if page_links|length > 1 %}<nav class="pagination" aria-label="Phân trang">{% for number,link in page_links %}<a href="{{ link }}" class="{{ 'current' if number==page else '' }}" {% if number==page %}aria-current="page"{% endif %}>{{ number }}</a>{% endfor %}</nav>{% endif %}
+  <p class="fine-print">Chi phí khởi điểm chỉ dùng minh họa bộ lọc, chưa bao gồm di chuyển đến điểm đến. Ảnh minh họa có thể được dùng cho nhiều địa điểm.</p>
+</section>
+
+{# featured chứa các gợi ý tính từ Hội An. Gọi card(d, true) để hiện lý do chọn từng địa điểm. #}
+<section class="recommendation-section">
+  <div class="container"><div class="section-heading"><div><span class="eyebrow">TỪ MỘT NƠI BẠN THÍCH</span><h2>Thích Hội An?<br><em>Thử thêm một chút mới.</em></h2></div><div class="heading-aside"><span class="pill pill-green">{{ icon('sparkle') }} Gợi ý từ các chuyến đi</span><p>Những điểm thường được chọn cùng Hội An<br>trong bộ dữ liệu chuyến đi mô phỏng.</p><a class="text-link" href="{{ url_for('recommendations',source=1) }}">Khám phá gợi ý {{ icon('arrow-right') }}</a></div></div><div class="card-grid">{% for d in featured %}{{ card(d,true) }}{% endfor %}</div></div>
+</section>
+
+<section class="container journey-banner"><div class="journey-symbol">{{ icon('compass') }}</div><div><span class="eyebrow">CHUYẾN ĐI LÀ CỦA BẠN</span><h2>Lưu vài nơi thích. Ghép một hành trình.</h2><p>Thêm điểm đến, dự trù chi phí và giữ cảm hứng cho lần lên đường tiếp theo.</p></div><a class="button button-dark" href="{{ url_for('trips') }}">Lên chuyến đi {{ icon('arrow-right') }}</a></section>
+{% endblock %}

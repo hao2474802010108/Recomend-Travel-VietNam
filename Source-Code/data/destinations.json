@@ -1,0 +1,542 @@
+[
+  {
+    "id": 1,
+    "slug": "hoi-an",
+    "name": "Hội An",
+    "subtitle": "Những con phố màu thời gian",
+    "region": "trung",
+    "category": "di-san",
+    "cost_min": 450000,
+    "cost_max": 900000,
+    "days": 2,
+    "description": "Một nhịp sống chậm bên những nếp nhà vàng và dòng sông Hoài. Dành thời gian đi bộ qua các con phố nhỏ, ghé một quán cà phê và thưởng thức hương vị địa phương.",
+    "highlights": [
+      "Dạo phố cổ",
+      "Ngắm đèn lồng",
+      "Khám phá ẩm thực"
+    ],
+    "image": "hoi-an.jpg"
+  },
+  {
+    "id": 2,
+    "slug": "da-nang",
+    "name": "Đà Nẵng",
+    "subtitle": "Thành phố bên biển xanh",
+    "region": "trung",
+    "category": "bien",
+    "cost_min": 550000,
+    "cost_max": 1100000,
+    "days": 3,
+    "description": "Biển, núi và nhịp sống đô thị gặp nhau trong một điểm đến. Một ngày có thể bắt đầu bằng bãi biển, tiếp nối bằng quán ăn nhỏ và khép lại bên sông Hàn.",
+    "highlights": [
+      "Dạo biển Mỹ Khê",
+      "Khám phá Sơn Trà",
+      "Đi bộ bên sông Hàn"
+    ],
+    "image": "da-nang.jpg"
+  },
+  {
+    "id": 3,
+    "slug": "hue",
+    "name": "Huế",
+    "subtitle": "Một miền di sản, một miền thơ",
+    "region": "trung",
+    "category": "di-san",
+    "cost_min": 400000,
+    "cost_max": 850000,
+    "days": 2,
+    "description": "Những công trình xưa, các khu vườn yên tĩnh và dòng Hương tạo nên chất riêng của Huế. Phù hợp với chuyến đi dành nhiều thời gian cho văn hóa và ẩm thực.",
+    "highlights": [
+      "Tham quan Đại Nội",
+      "Dạo bên sông Hương",
+      "Thử món ăn Huế"
+    ],
+    "image": "hue.jpg"
+  },
+  {
+    "id": 4,
+    "slug": "quang-binh",
+    "name": "Quảng Bình",
+    "subtitle": "Đi tìm vẻ đẹp của hang động",
+    "region": "trung",
+    "category": "sinh-thai",
+    "cost_min": 600000,
+    "cost_max": 1300000,
+    "days": 3,
+    "description": "Một gợi ý cho người yêu cảnh quan núi đá vôi, sông và hang động. Có thể kết hợp hoạt động ngoài trời với khoảng nghỉ giữa thiên nhiên.",
+    "highlights": [
+      "Khám phá Phong Nha",
+      "Trải nghiệm sông nước",
+      "Đi bộ giữa thiên nhiên"
+    ],
+    "image": "quang-binh.jpg"
+  },
+  {
+    "id": 5,
+    "slug": "da-lat",
+    "name": "Đà Lạt",
+    "subtitle": "Hẹn nhau giữa những đồi thông",
+    "region": "trung",
+    "category": "nui",
+    "cost_min": 500000,
+    "cost_max": 1000000,
+    "days": 3,
+    "description": "Những con dốc, đồi thông và quán cà phê mang đến nhiều khoảng nghỉ cho chuyến đi. Đà Lạt hợp với người muốn thong thả khám phá cảnh quan cao nguyên.",
+    "highlights": [
+      "Dạo hồ Xuân Hương",
+      "Ghé quán cà phê",
+      "Khám phá đồi thông"
+    ],
+    "image": "da-lat.jpg"
+  },
+  {
+    "id": 6,
+    "slug": "nha-trang",
+    "name": "Nha Trang",
+    "subtitle": "Một kỳ nghỉ mang vị biển",
+    "region": "trung",
+    "category": "bien",
+    "cost_min": 600000,
+    "cost_max": 1400000,
+    "days": 3,
+    "description": "Dành một vài ngày để đi dạo ven biển, tìm hiểu các công trình văn hóa và thưởng thức ẩm thực địa phương. Các hoạt động trên biển tùy điều kiện thực tế.",
+    "highlights": [
+      "Đi bộ ven biển",
+      "Tham quan tháp Bà",
+      "Thưởng thức ẩm thực biển"
+    ],
+    "image": "nha-trang.jpg"
+  },
+  {
+    "id": 7,
+    "slug": "phu-quoc",
+    "name": "Phú Quốc",
+    "subtitle": "Chậm lại giữa đảo xanh",
+    "region": "nam",
+    "category": "bien",
+    "cost_min": 800000,
+    "cost_max": 1800000,
+    "days": 4,
+    "description": "Một lựa chọn cho kỳ nghỉ trên đảo với thời gian bên bờ biển và các làng chài. Hãy dành những buổi chiều thong thả để ngắm cảnh và tìm món ăn yêu thích.",
+    "highlights": [
+      "Ngắm cảnh bờ biển",
+      "Ghé làng chài",
+      "Khám phá ẩm thực đảo"
+    ],
+    "image": "phu-quoc.jpg"
+  },
+  {
+    "id": 8,
+    "slug": "ha-noi",
+    "name": "Hà Nội",
+    "subtitle": "Gặp một Hà Nội rất riêng",
+    "region": "bac",
+    "category": "do-thi",
+    "cost_min": 550000,
+    "cost_max": 1200000,
+    "days": 3,
+    "description": "Những con phố nhiều lớp ký ức, hồ nước và quán ăn nhỏ là điểm bắt đầu cho chuyến khám phá thủ đô. Đi bộ giúp cảm nhận rõ hơn nhịp sống nơi đây.",
+    "highlights": [
+      "Dạo khu phố cổ",
+      "Đi bộ hồ Hoàn Kiếm",
+      "Ghé không gian văn hóa"
+    ],
+    "image": "ha-noi.jpg"
+  },
+  {
+    "id": 9,
+    "slug": "ha-long",
+    "name": "Hạ Long",
+    "subtitle": "Giữa muôn trùng núi và nước",
+    "region": "bac",
+    "category": "bien",
+    "cost_min": 800000,
+    "cost_max": 1800000,
+    "days": 2,
+    "description": "Cảnh quan núi đá vôi và mặt vịnh mở ra một hành trình ngắm cảnh khác biệt. Có thể dành thời gian khám phá bờ vịnh hoặc lựa chọn tour phù hợp điều kiện thực tế.",
+    "highlights": [
+      "Ngắm cảnh vịnh",
+      "Dạo đường ven biển",
+      "Khám phá ẩm thực địa phương"
+    ],
+    "image": "ha-long.jpg"
+  },
+  {
+    "id": 10,
+    "slug": "ninh-binh",
+    "name": "Ninh Bình",
+    "subtitle": "Bức tranh xanh bên núi đá",
+    "region": "bac",
+    "category": "sinh-thai",
+    "cost_min": 450000,
+    "cost_max": 950000,
+    "days": 2,
+    "description": "Những dòng nước len giữa núi đá và ruộng đồng tạo nên một nhịp điệu nhẹ nhàng. Thích hợp để kết hợp ngắm cảnh, đạp xe và tìm hiểu di tích.",
+    "highlights": [
+      "Khám phá Tràng An",
+      "Dạo vùng Tam Cốc",
+      "Tìm hiểu di tích Hoa Lư"
+    ],
+    "image": "ninh-binh.jpg"
+  },
+  {
+    "id": 11,
+    "slug": "sa-pa",
+    "name": "Sa Pa",
+    "subtitle": "Một khoảng trời vùng cao",
+    "region": "bac",
+    "category": "nui",
+    "cost_min": 550000,
+    "cost_max": 1200000,
+    "days": 3,
+    "description": "Những sườn núi, thung lũng và bản làng gợi mở nhiều cách khám phá. Có thể lựa chọn các tuyến đi bộ phù hợp thể lực và tôn trọng sinh hoạt của người dân.",
+    "highlights": [
+      "Ngắm cảnh thung lũng",
+      "Tìm hiểu văn hóa bản làng",
+      "Đi bộ khám phá"
+    ],
+    "image": "sa-pa.jpg"
+  },
+  {
+    "id": 12,
+    "slug": "ha-giang",
+    "name": "Hà Giang",
+    "subtitle": "Những cung đường đầy cảm hứng",
+    "region": "bac",
+    "category": "nui",
+    "cost_min": 500000,
+    "cost_max": 1100000,
+    "days": 4,
+    "description": "Cảnh quan cao nguyên đá và những con đường qua núi tạo nên dấu ấn của Hà Giang. Chuyến đi cần dành đủ thời gian di chuyển và lựa chọn phương tiện phù hợp.",
+    "highlights": [
+      "Ngắm cao nguyên đá",
+      "Ghé các bản làng",
+      "Khám phá ẩm thực vùng cao"
+    ],
+    "image": "ha-giang.jpg"
+  },
+  {
+    "id": 13,
+    "slug": "cao-bang",
+    "name": "Cao Bằng",
+    "subtitle": "Một miền xanh để khám phá",
+    "region": "bac",
+    "category": "sinh-thai",
+    "cost_min": 450000,
+    "cost_max": 1000000,
+    "days": 3,
+    "description": "Núi non và những dòng nước là điểm nhấn cho hành trình gần thiên nhiên. Có thể kết hợp các điểm ngắm cảnh và những khoảng nghỉ yên tĩnh.",
+    "highlights": [
+      "Ngắm thác Bản Giốc",
+      "Khám phá cảnh quan núi",
+      "Tìm hiểu văn hóa địa phương"
+    ],
+    "image": "cao-bang.jpg"
+  },
+  {
+    "id": 14,
+    "slug": "moc-chau",
+    "name": "Mộc Châu",
+    "subtitle": "Hít một hơi đầy sắc xanh",
+    "region": "bac",
+    "category": "nui",
+    "cost_min": 400000,
+    "cost_max": 850000,
+    "days": 2,
+    "description": "Không gian cao nguyên, những nông trại và các đồi xanh tạo cảm giác thư thả. Một gợi ý cho chuyến nghỉ ngắn với nhiều thời gian ngoài trời.",
+    "highlights": [
+      "Ngắm đồi chè",
+      "Khám phá nông trại",
+      "Thưởng thức món địa phương"
+    ],
+    "image": "moc-chau.jpg"
+  },
+  {
+    "id": 15,
+    "slug": "mai-chau",
+    "name": "Mai Châu",
+    "subtitle": "Về thung lũng, về bình yên",
+    "region": "bac",
+    "category": "nui",
+    "cost_min": 400000,
+    "cost_max": 850000,
+    "days": 2,
+    "description": "Thung lũng và những bản làng là nền cho chuyến đi chậm. Dành thời gian đi bộ, đạp xe và tìm hiểu đời sống địa phương theo cách tôn trọng cộng đồng.",
+    "highlights": [
+      "Dạo các bản làng",
+      "Đạp xe ngắm cảnh",
+      "Tìm hiểu văn hóa địa phương"
+    ],
+    "image": "mai-chau.jpg"
+  },
+  {
+    "id": 16,
+    "slug": "cat-ba",
+    "name": "Cát Bà",
+    "subtitle": "Thêm một ngày giữa biển và rừng",
+    "region": "bac",
+    "category": "bien",
+    "cost_min": 600000,
+    "cost_max": 1300000,
+    "days": 3,
+    "description": "Đảo, rừng và những vùng nước yên tạo điều kiện kết hợp nghỉ ngơi với khám phá. Các hoạt động ngoài trời cần lựa chọn theo thời tiết và sức khỏe.",
+    "highlights": [
+      "Khám phá cảnh quan đảo",
+      "Đi bộ giữa thiên nhiên",
+      "Ngắm vùng vịnh"
+    ],
+    "image": "cat-ba.jpg"
+  },
+  {
+    "id": 17,
+    "slug": "quy-nhon",
+    "name": "Quy Nhơn",
+    "subtitle": "Đón gió ở một miền biển",
+    "region": "trung",
+    "category": "bien",
+    "cost_min": 500000,
+    "cost_max": 1000000,
+    "days": 3,
+    "description": "Những cung đường ven biển và các quán ăn địa phương là gợi ý cho một kỳ nghỉ thong thả. Có thể kết hợp tham quan cảnh quan và tìm hiểu di tích.",
+    "highlights": [
+      "Dạo đường ven biển",
+      "Ngắm cảnh Eo Gió",
+      "Thử món ăn địa phương"
+    ],
+    "image": "quy-nhon.jpg"
+  },
+  {
+    "id": 18,
+    "slug": "phu-yen",
+    "name": "Phú Yên",
+    "subtitle": "Đi qua những miền biển đẹp",
+    "region": "trung",
+    "category": "bien",
+    "cost_min": 450000,
+    "cost_max": 950000,
+    "days": 3,
+    "description": "Một hành trình dành cho người thích ngắm cảnh ven biển và những khoảng không thoáng đãng. Dành thời gian khám phá từng điểm thay vì đi quá vội.",
+    "highlights": [
+      "Ngắm Gành Đá Đĩa",
+      "Dạo các bãi biển",
+      "Khám phá ẩm thực địa phương"
+    ],
+    "image": "phu-yen.jpg"
+  },
+  {
+    "id": 19,
+    "slug": "phan-thiet",
+    "name": "Phan Thiết",
+    "subtitle": "Nắng, cát và những ngày thảnh thơi",
+    "region": "trung",
+    "category": "bien",
+    "cost_min": 500000,
+    "cost_max": 1100000,
+    "days": 2,
+    "description": "Cảnh quan cát và biển tạo nên nhiều góc trải nghiệm khác nhau. Kết hợp một buổi ngắm cảnh với thời gian nghỉ ngơi và món ăn địa phương.",
+    "highlights": [
+      "Ngắm cảnh đồi cát",
+      "Dạo bờ biển",
+      "Khám phá làng chài"
+    ],
+    "image": "phan-thiet.jpg"
+  },
+  {
+    "id": 20,
+    "slug": "vung-tau",
+    "name": "Vũng Tàu",
+    "subtitle": "Một cuộc hẹn ngắn với biển",
+    "region": "nam",
+    "category": "bien",
+    "cost_min": 500000,
+    "cost_max": 1100000,
+    "days": 2,
+    "description": "Một gợi ý cho kỳ nghỉ ven biển ngắn ngày. Có thể đi dạo, ngắm cảnh từ các điểm cao và dành thời gian cho những quán ăn yêu thích.",
+    "highlights": [
+      "Dạo đường ven biển",
+      "Ngắm cảnh thành phố",
+      "Thưởng thức ẩm thực biển"
+    ],
+    "image": "vung-tau.jpg"
+  },
+  {
+    "id": 21,
+    "slug": "tp-ho-chi-minh",
+    "name": "TP. Hồ Chí Minh",
+    "subtitle": "Thành phố của những cuộc gặp",
+    "region": "nam",
+    "category": "do-thi",
+    "cost_min": 550000,
+    "cost_max": 1300000,
+    "days": 3,
+    "description": "Các công trình văn hóa, quán cà phê và nhịp sống đô thị mở ra nhiều trải nghiệm. Từ những khu phố quen đến các không gian sáng tạo, mỗi góc đều có câu chuyện riêng.",
+    "highlights": [
+      "Tham quan bảo tàng",
+      "Khám phá quán cà phê",
+      "Dạo phố trung tâm"
+    ],
+    "image": "tp-ho-chi-minh.jpg"
+  },
+  {
+    "id": 22,
+    "slug": "can-tho",
+    "name": "Cần Thơ",
+    "subtitle": "Theo nhịp sông nước miền Tây",
+    "region": "nam",
+    "category": "sinh-thai",
+    "cost_min": 400000,
+    "cost_max": 900000,
+    "days": 2,
+    "description": "Những dòng sông và đời sống gắn với sông nước tạo nên nét riêng của Cần Thơ. Kết hợp trải nghiệm địa phương với các bữa ăn mang hương vị miền Tây.",
+    "highlights": [
+      "Tìm hiểu chợ nổi Cái Răng",
+      "Dạo bến Ninh Kiều",
+      "Thử món ăn miền Tây"
+    ],
+    "image": "can-tho.jpg"
+  },
+  {
+    "id": 23,
+    "slug": "chau-doc",
+    "name": "Châu Đốc",
+    "subtitle": "Khám phá một miền giao thoa",
+    "region": "nam",
+    "category": "di-san",
+    "cost_min": 400000,
+    "cost_max": 850000,
+    "days": 2,
+    "description": "Cảnh quan sông nước và các không gian văn hóa tạo nên một điểm dừng nhiều trải nghiệm. Dành thời gian tìm hiểu đời sống địa phương và các món ăn đặc trưng.",
+    "highlights": [
+      "Ngắm cảnh sông nước",
+      "Tìm hiểu văn hóa địa phương",
+      "Khám phá ẩm thực"
+    ],
+    "image": "chau-doc.jpg"
+  },
+  {
+    "id": 24,
+    "slug": "ben-tre",
+    "name": "Bến Tre",
+    "subtitle": "Về miền xanh của những hàng dừa",
+    "region": "nam",
+    "category": "sinh-thai",
+    "cost_min": 350000,
+    "cost_max": 750000,
+    "days": 2,
+    "description": "Không gian vườn và sông rạch gợi ý một chuyến nghỉ gần thiên nhiên. Có thể tìm hiểu các sản phẩm từ dừa và trải nghiệm nhịp sống địa phương.",
+    "highlights": [
+      "Dạo vườn dừa",
+      "Trải nghiệm sông rạch",
+      "Tìm hiểu nghề địa phương"
+    ],
+    "image": "ben-tre.jpg"
+  },
+  {
+    "id": 25,
+    "slug": "con-dao",
+    "name": "Côn Đảo",
+    "subtitle": "Một khoảng lặng giữa đại dương",
+    "region": "nam",
+    "category": "bien",
+    "cost_min": 800000,
+    "cost_max": 1700000,
+    "days": 3,
+    "description": "Kết hợp thời gian bên biển với việc tìm hiểu lịch sử và cảnh quan đảo. Chuyến đi phù hợp với người muốn có những khoảng nghỉ nhẹ nhàng.",
+    "highlights": [
+      "Ngắm cảnh biển đảo",
+      "Tìm hiểu di tích lịch sử",
+      "Khám phá thiên nhiên"
+    ],
+    "image": "con-dao.jpg"
+  },
+  {
+    "id": 26,
+    "slug": "dak-lak",
+    "name": "Đắk Lắk",
+    "subtitle": "Chạm vào nhịp sống cao nguyên",
+    "region": "trung",
+    "category": "nui",
+    "cost_min": 450000,
+    "cost_max": 950000,
+    "days": 3,
+    "description": "Không gian cao nguyên và văn hóa địa phương mang đến một góc nhìn khác cho hành trình. Có thể kết hợp khám phá thiên nhiên với câu chuyện về cà phê.",
+    "highlights": [
+      "Tìm hiểu văn hóa cà phê",
+      "Ngắm cảnh cao nguyên",
+      "Khám phá ẩm thực địa phương"
+    ],
+    "image": "dak-lak.jpg"
+  },
+  {
+    "id": 27,
+    "slug": "gia-lai",
+    "name": "Gia Lai",
+    "subtitle": "Đi giữa những miền xanh",
+    "region": "trung",
+    "category": "nui",
+    "cost_min": 450000,
+    "cost_max": 950000,
+    "days": 3,
+    "description": "Những cảnh quan cao nguyên và không gian rộng mở là cảm hứng cho chuyến đi. Hãy dành thời gian tìm hiểu văn hóa và thưởng thức những món ăn địa phương.",
+    "highlights": [
+      "Ngắm cảnh Biển Hồ",
+      "Ghé quán cà phê",
+      "Tìm hiểu văn hóa địa phương"
+    ],
+    "image": "gia-lai.jpg"
+  },
+  {
+    "id": 28,
+    "slug": "ta-dung",
+    "name": "Tà Đùng",
+    "subtitle": "Một ngày nhìn ra hồ xanh",
+    "region": "trung",
+    "category": "sinh-thai",
+    "cost_min": 450000,
+    "cost_max": 1000000,
+    "days": 2,
+    "description": "Cảnh quan mặt hồ và các triền đồi tạo nên không gian thích hợp để nghỉ ngơi, ngắm cảnh. Lựa chọn các điểm quan sát và dịch vụ phù hợp điều kiện thực tế.",
+    "highlights": [
+      "Ngắm cảnh mặt hồ",
+      "Nghỉ ngơi giữa thiên nhiên",
+      "Khám phá cảnh quan cao nguyên"
+    ],
+    "image": "ta-dung.jpg"
+  },
+  {
+    "id": 29,
+    "slug": "bac-ha",
+    "name": "Bắc Hà",
+    "subtitle": "Sắc màu một miền vùng cao",
+    "region": "bac",
+    "category": "nui",
+    "cost_min": 400000,
+    "cost_max": 900000,
+    "days": 2,
+    "description": "Bản làng và đời sống vùng cao mang đến nhiều câu chuyện cho hành trình. Có thể kết hợp ngắm cảnh với tìm hiểu văn hóa theo nhịp sống địa phương.",
+    "highlights": [
+      "Tìm hiểu văn hóa vùng cao",
+      "Ghé chợ địa phương",
+      "Đi bộ ngắm cảnh"
+    ],
+    "image": "bac-ha.jpg"
+  },
+  {
+    "id": 30,
+    "slug": "ly-son",
+    "name": "Lý Sơn",
+    "subtitle": "Đi tìm sắc xanh của đảo",
+    "region": "trung",
+    "category": "bien",
+    "cost_min": 600000,
+    "cost_max": 1300000,
+    "days": 3,
+    "description": "Cảnh quan đảo và các điểm nhìn ra biển tạo nên một hành trình nhiều cảm hứng. Dành thời gian tìm hiểu đời sống người dân và thưởng thức món ăn địa phương.",
+    "highlights": [
+      "Ngắm cảnh đảo",
+      "Khám phá đời sống địa phương",
+      "Thưởng thức ẩm thực đảo"
+    ],
+    "image": "ly-son.jpg"
+  }
+]

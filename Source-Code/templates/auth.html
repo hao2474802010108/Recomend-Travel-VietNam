@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{# Trang tài khoản. Hàm login hoặc register trong app.py truyền mode để dùng cùng một biểu mẫu cho hai thao tác. #}
+{% from '_macros.html' import icon, csrf with context %}
+{% block title %}{{ 'Đăng nhập' if mode=='login' else 'Tạo tài khoản' }} — Vi Vu{% endblock %}
+{% block content %}
+<div class="container auth-layout"><div class="auth-visual"><img src="{{ url_for('static',filename='images/hero.jpg') }}" alt="Phong cảnh vịnh Hạ Long" width="800" height="1000"><div><span class="eyebrow light">VIỆT NAM ĐANG CHỜ BẠN</span><h2>Có những nơi,<br>đến rồi<br><em>lại muốn đi.</em></h2><p>Lưu điều bạn thích.<br>Tìm chuyến đi của riêng mình.</p></div></div><section class="auth-form-wrap"><span class="eyebrow">CHÀO MỪNG BẠN ĐẾN VỚI VI VU</span><h1>{{ 'Rất vui gặp lại.' if mode=='login' else 'Bắt đầu một hành trình.' }}</h1><p class="muted">{{ 'Đăng nhập để tiếp tục những dự định đang chờ bạn.' if mode=='login' else 'Tạo tài khoản để lưu điểm đến và quản lý chuyến đi.' }}</p>
+  {# Biểu mẫu gửi POST về chính trang đang mở. Khi đăng ký, người dùng còn nhập tên và xác nhận mật khẩu. #}
+  <form method="post" class="stacked-form">{{ csrf() }}
+    {% if mode=='register' %}<label>Tên của bạn<input type="text" name="name" value="{{ request.form.get('name','') }}" minlength="2" maxlength="60" autocomplete="name" placeholder="Bạn muốn được gọi là..." required></label>{% endif %}
+    {# Giữ lại đường dẫn ban đầu để Flask đưa người dùng về trang đó sau khi đăng nhập thành công. #}
+    <input type="hidden" name="next" value="{{ request.args.get('next','') }}">
+    <label>Email<input id="auth-email" type="email" name="email" value="{{ request.form.get('email','') }}" maxlength="254" autocomplete="email" placeholder="ban@example.com" required></label>
+    <label>Mật khẩu<span class="password-field"><input id="auth-password" type="password" name="password" minlength="{{ '1' if mode=='login' else '8' }}" maxlength="256" autocomplete="{{ 'current-password' if mode=='login' else 'new-password' }}" placeholder="{{ 'Mật khẩu của bạn' if mode=='login' else 'Ít nhất 8 ký tự' }}" required><button type="button" class="password-toggle icon-button" aria-label="Hiện mật khẩu" data-target="auth-password">{{ icon('eye') }}</button></span></label>
+    {% if mode=='register' %}<label>Nhập lại mật khẩu<input type="password" name="confirm_password" minlength="8" maxlength="256" autocomplete="new-password" placeholder="Nhập lại để xác nhận" required></label>{% endif %}
+    <button class="button button-primary button-full" type="submit">{{ 'Đăng nhập' if mode=='login' else 'Tạo tài khoản' }} {{ icon('arrow-right') }}</button>
+  </form>
+  {% if mode=='login' %}<p class="auth-switch">Chưa có tài khoản? <a href="{{ url_for('register') }}">Đăng ký ngay</a></p><div class="demo-account"><span>{{ icon('compass') }} Chỉ muốn khám phá thử?</span><p>Email: <strong>demo@vivu.vn</strong><br>Mật khẩu: <strong>ViVu@123</strong></p><button type="button" class="text-link" id="fill-demo">Điền tài khoản trải nghiệm {{ icon('arrow-right') }}</button></div>{% else %}<p class="auth-switch">Đã có tài khoản? <a href="{{ url_for('login') }}">Đăng nhập</a></p>{% endif %}
+</section></div>
+{% endblock %}

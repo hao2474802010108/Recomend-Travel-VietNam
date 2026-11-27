@@ -1,0 +1,5 @@
+# -*- coding: utf-8 -*-
+# Cài cả thư viện chạy ứng dụng để có thể kiểm thử các trang Flask.
+-r requirements.txt
+# pytest tìm và chạy các hàm test_ trong thư mục tests.
+pytest>=8,<10

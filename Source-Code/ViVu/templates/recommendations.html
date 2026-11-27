@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{# Trang gợi ý. Hàm recommendations chọn các điểm đầu vào, tính thứ hạng rồi truyền danh sách kết quả sang mẫu. #}
+{% from '_macros.html' import icon, card, empty with context %}
+{% block title %}Gợi ý cho bạn — Vi Vu{% endblock %}
+{% block content %}
+<section class="container page-section">
+  {# mode quyết định lời giới thiệu theo điểm do người dùng chọn, sở thích cá nhân hoặc điểm mặc định Hội An. #}
+  <div class="page-heading"><span class="eyebrow">MỘT CHÚT CẢM HỨNG CHO LẦN ĐI TỚI</span><h1>Điểm đến tiếp theo,<br><em>có thể là đây.</em></h1><p>{% if mode=='selected' %}Từ {{ sources[0].name }}, khám phá thêm những điểm thường được chọn cùng chuyến đi.{% elif mode=='personal' %}Dựa trên điểm yêu thích, chuyến đã hoàn thành và bản nháp của bạn.{% else %}Chưa biết bắt đầu từ đâu? Thử khám phá từ Hội An, hoặc chọn một nơi bạn thích.{% endif %}</p></div>
+  {# Biểu mẫu GET gửi source là ID điểm quan tâm và region là vùng muốn khám phá. Flask dùng lựa chọn này để tính lại kết quả. #}
+  <div class="recommendation-controls"><form method="get" class="recommendation-form"><label for="source">{{ icon('sparkle') }} Bạn đang quan tâm đến</label><select name="source" id="source"><option value="">Gợi ý theo lựa chọn của tôi</option>{% for d in catalog %}<option value="{{ d.id }}" {{ 'selected' if selected_source==d.id else '' }}>{{ d.name }}</option>{% endfor %}</select><label class="sr-only" for="rec-region">Vùng miền gợi ý</label><select name="region" id="rec-region"><option value="">Tất cả vùng miền</option>{% for key,label in regions.items() %}<option value="{{ key }}" {{ 'selected' if filters.region==key else '' }}>{{ label }}</option>{% endfor %}</select><button class="button button-primary" type="submit">Tìm gợi ý {{ icon('arrow-right') }}</button></form></div>
+  {# sources liệt kê những điểm đã dùng làm đầu vào, giúp người xem biết hệ thống dựa vào đâu để gợi ý. #}
+  <div class="source-strip"><span>Đang lấy cảm hứng từ</span>{% for source in sources %}<a class="pill pill-cream" href="{{ url_for('detail',slug=source.slug) }}">{{ icon('pin') }} {{ source.name }}</a>{% endfor %}</div>
+  <div class="results-toolbar"><p><strong>{{ recommendations|length }}</strong> gợi ý cho hành trình của bạn</p><a class="text-link" href="{{ url_for('how_it_works') }}">Vì sao có những gợi ý này? {{ icon('info') }}</a></div>
+  {# Duyệt kết quả theo thứ tự Flask đã xếp. card(d, true) hiển thị bằng chứng cho từng điểm và empty hướng dẫn đặt lại bộ lọc khi hết kết quả. #}
+  {% if recommendations %}<div class="card-grid">{% for d in recommendations %}{{ card(d,true) }}{% endfor %}</div>{% else %}{{ empty('Chưa có gợi ý cho bộ lọc này','Thử vùng miền khác hoặc chọn thêm một điểm quan tâm.',url_for('recommendations'),'Đặt lại lựa chọn') }}{% endif %}
+  {# Đọc hai ngưỡng từ model để người dùng thấy điều kiện về số chuyến chung và độ tương đồng mà thuật toán đang dùng. #}
+  <div class="info-box">{{ icon('info') }}<p>Gợi ý dùng Cosine và giữ các cặp có ít nhất {{ model.min_common }} chuyến chung, độ tương đồng từ {{ '%.2f'|format(model.min_similarity) }}. Nếu chưa đủ bằng chứng, dùng thứ hạng phổ biến và ghi rõ trên thẻ. Số chuyến tính trong bộ dữ liệu demo; điểm đã chọn làm đầu vào sẽ không xuất hiện lại.</p></div>
+</section>
+{% endblock %}

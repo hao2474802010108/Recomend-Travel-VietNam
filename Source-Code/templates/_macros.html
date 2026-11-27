@@ -1,0 +1,46 @@
+{# Các macro Jinja dùng chung. Những trang khác nhập các macro này để hiển thị cùng một kiểu biểu tượng, thẻ điểm đến và biểu mẫu. #}
+{# name chọn biểu tượng theo ID trong static/icons.svg. extra cho phép thêm lớp CSS, ví dụ để đổi kích thước logo. #}
+{% macro icon(name, extra='') -%}
+<svg class="icon {{ extra }}" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#{{ name }}"></use></svg>
+{%- endmacro %}
+
+{# Chèn mã của phiên hiện tại vào trường ẩn. Flask đối chiếu mã này khi nhận biểu mẫu POST. #}
+{% macro csrf() -%}
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{%- endmacro %}
+
+{# d là một điểm đến. Trang chủ, trang yêu thích và trang gợi ý đều gọi card(d) để dựng thẻ. #}
+{% macro card(d, show_reason=false) -%}
+<article class="destination-card">
+  <div class="card-media">
+    <a href="{{ url_for('detail', slug=d.slug) }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ url_for('static', filename='images/' + d.image) }}" alt="Phong cảnh minh họa cho {{ d.name }}" loading="lazy" width="800" height="600">
+    </a>
+    <span class="image-label">{{ categories[d.category] }}</span>
+    {# Nút trái tim gửi ID điểm đến. Trường next giữ địa chỉ và bộ lọc hiện tại để quay lại sau thao tác. #}
+    <form action="{{ url_for('toggle_favorite', destination_id=d.id) }}" method="post" class="favorite-form">
+      {{ csrf() }}<input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
+      <button class="favorite-button {{ 'is-favorite' if d.id in favorite_ids else '' }}" type="submit" title="{{ 'Bỏ lưu' if d.id in favorite_ids else 'Lưu điểm đến' }}" aria-label="{{ 'Bỏ yêu thích' if d.id in favorite_ids else 'Yêu thích' }} {{ d.name }}">{{ icon('heart') }}</button>
+    </form>
+    <span class="photo-note">Ảnh minh họa</span>
+  </div>
+  <div class="card-body">
+    <div class="card-location">{{ icon('pin') }} {{ regions[d.region] }}</div>
+    <h3><a href="{{ url_for('detail', slug=d.slug) }}">{{ d.name }} {{ icon('arrow-up-right') }}</a></h3>
+    <p class="card-subtitle">{{ d.subtitle }}</p>
+    {# Khi gọi card(d, true), thẻ giải thích bằng số chuyến chung với điểm nguồn, hoặc bằng số lượt xuất hiện nếu dùng xếp hạng phổ biến. #}
+    {% if show_reason and d.recommendation %}
+      <div class="reason-line">{{ icon('sparkle') }}
+      {% if d.recommendation.fallback %}<span>Phổ biến trong {{ d.recommendation.frequency }} chuyến</span>
+      {% else %}<span>Cùng {{ d.source_name }} trong <strong>{{ d.recommendation.overlap }} chuyến</strong></span>{% endif %}
+      </div>
+    {% endif %}
+    <div class="card-bottom"><span>{{ icon('clock') }} {{ d.days }} ngày gợi ý</span><span>Từ <strong>{{ d.cost_min|compact_money }}</strong><small>/ngày</small></span></div>
+  </div>
+</article>
+{%- endmacro %}
+
+{# Dùng khi danh sách rỗng. Nếu trang gọi truyền thêm link, người xem có một nút để tiếp tục tìm điểm đến. #}
+{% macro empty(title, message, link='', label='Khám phá điểm đến') -%}
+<div class="empty-state">{{ icon('compass') }}<h3>{{ title }}</h3><p>{{ message }}</p>{% if link %}<a class="button button-primary" href="{{ link }}">{{ label }} {{ icon('arrow-right') }}</a>{% endif %}</div>
+{%- endmacro %}

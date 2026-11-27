@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{# Trang nguồn ảnh. Hàm credits đọc data/image_credits.json và truyền danh sách items sang đây. #}
+{% from '_macros.html' import icon with context %}
+{% block title %}Nguồn ảnh — Vi Vu{% endblock %}
+{% block content %}
+<section class="container page-section">
+  <div class="page-heading"><span class="eyebrow">NHỮNG GÓC NHÌN LÀM NÊN CẢM HỨNG</span><h1>Việt Nam,<br><em>qua những khuôn hình.</em></h1><p>Nguồn và giấy phép ảnh sử dụng trong ứng dụng. Hình ảnh được hiển thị theo khung cắt để phù hợp bố cục. Các tác giả không đại diện hay bảo trợ cho Vi Vu.</p></div>
+  <div class="info-box">{{ icon('info') }}<p>Ảnh vịnh Hạ Long ở đầu trang chủ: <a href="https://images.unsplash.com/photo-1528127269322-539801943592" target="_blank" rel="noopener noreferrer">Unsplash</a>, theo <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">giấy phép Unsplash</a>. Font Be Vietnam Pro và Lora từ Google Fonts theo SIL Open Font License 1.1.</p></div>
+  {# Mỗi phần tử của items cung cấp tên file ảnh đi kèm dự án, tác giả, giấy phép và đường dẫn đến trang nguồn. #}
+  <div class="credits-grid">{% for item in items %}<article class="credit-item"><img src="{{ url_for('static',filename='images/'+item.file) }}" alt="Ảnh minh họa {{ item.name }}" width="180" height="140" loading="lazy"><div><h3>{{ item.name }}</h3><p>{{ item.artist or 'Theo thông tin tác giả tại nguồn ảnh gốc' }}</p><span>{{ item.license }}</span><a class="text-link" href="{{ item.image_page or item.source }}" target="_blank" rel="noopener noreferrer">Ảnh gốc & giấy phép {{ icon('arrow-up-right') }}</a>{% if item.file=='ta-dung.jpg' %}<p class="fine-print">Khung hình thu nhỏ từ video tại nguồn.</p>{% endif %}</div></article>{% endfor %}</div>
+</section>
+{% endblock %}
